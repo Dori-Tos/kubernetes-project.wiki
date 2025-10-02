@@ -16,4 +16,4 @@ Welcome to the kubernetes-project wiki!
 - Create port-forwarding in kubectl: kubectl port-forward svc/app-service 8080:8080
 - Add DNS path to local file: Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "127.0.0.1 movierating.local"
 
-- Launch scripts : ".\script_launch.ps1" & ".\script-cleanup.ps1 -Force"
+- Launch scripts : ".\script_launch.ps1 -Build" & ".\script-cleanup.ps1 -Force"
