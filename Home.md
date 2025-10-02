@@ -11,7 +11,8 @@ Welcome to the kubernetes-project wiki!
 - install requirements: pip install requirements.txt
 
 ### First Launch:
-- Apply configurations and create images
+- Apply configurations and create images with "docker build -t app:1.0 ."
+
 - Create port-forwarding in kubectl: kubectl port-forward svc/app-service 8080:8080
 - Add DNS path to local file: Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "127.0.0.1 movierating.local"
 => All in scripts 
