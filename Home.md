@@ -17,3 +17,9 @@ Welcome to the kubernetes-project wiki!
 - Add DNS path to local file: Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "127.0.0.1 movierating.local"
 
 - Launch scripts : ".\script_launch.ps1 -Build" & ".\script-cleanup.ps1 -Force"
+
+## Test deployment
+- When a new commit is pushed to dev-main branch, the Flask api is tested via Github actions
+- The tests are run with Pytest in a container created with the same environment as the one deployed on the server
+- Once the tests are passed, the image is pushed to docker-hub repository 'arthurvb/movie-rating'
+- FluxCD is setup in the kubernetes cluster to check for the latest image on docker-hub and deploy it without downtime
