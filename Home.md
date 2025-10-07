@@ -23,3 +23,10 @@ Welcome to the kubernetes-project wiki!
 - The tests are run with Pytest in a container created with the same environment as the one deployed on the server
 - Once the tests are passed, the image is pushed to docker-hub repository 'arthurvb/movie-rating'
 - FluxCD is setup in the kubernetes cluster to check for the latest image on docker-hub and deploy it without downtime
+
+## Setup FluxCD
+1. FluxCD client is installed (with 'choco install fluxcd' for windows)
+2. apply : 'flux bootstrap github --owner=Dori-Tos --repository=kubernetes-project --branch=dev-main --path=kubernetes'
+3. Set PAT when requested (from Dori-Tos : owner of the repo)
+4. check for running pods in the fluxcd namespace : 'kubectl get pods -n flux-system'
+   
