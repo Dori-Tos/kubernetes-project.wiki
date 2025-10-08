@@ -29,4 +29,9 @@ Welcome to the kubernetes-project wiki!
 2. apply : 'flux bootstrap github --owner=Dori-Tos --repository=kubernetes-project --branch=dev-main --path=kubernetes'
 3. Set PAT when requested (from Dori-Tos : owner of the repo)
 4. check for running pods in the fluxcd namespace : 'kubectl get pods -n flux-system'
+
+## Add MongoDB
+1. Apply the MongoDB community operator : kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
+2. Apply our custom MongoDB structure: kubectl apply -f .\kubernetes\mongodb\
+3. Test MongoDB access: kubectl get mongodbcommunity 
    
