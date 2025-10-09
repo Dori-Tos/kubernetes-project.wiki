@@ -34,4 +34,9 @@ Welcome to the kubernetes-project wiki!
 1. Apply the MongoDB community operator : kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
 2. Apply our custom MongoDB structure: kubectl apply -f .\kubernetes\mongodb\
 3. Test MongoDB access: kubectl get mongodbcommunity 
-   
+
+## Test MongoDB
+1. Direct connection to a pod: 
+- Port Forwarding (first shell interface): kubectl port-forward -n test svc/mongodb-service 27017:27017
+- Direct connection (second shell interface):  mongosh mongodb://localhost:27017
+2. Use the app at the http: movierating.local
