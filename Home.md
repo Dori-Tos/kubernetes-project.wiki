@@ -34,6 +34,9 @@ Welcome to the kubernetes-project wiki!
 1. Apply the MongoDB community operator : kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
 2. Apply our custom MongoDB structure: kubectl apply -f .\kubernetes\mongodb\
 3. Test MongoDB access: kubectl get mongodbcommunity 
+4. Apply MongoDB Operator: 
+- kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
+- kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/manager/manager.yaml
 
 ## Test MongoDB
 1. Direct connection to a pod: 
