@@ -29,6 +29,11 @@ Welcome to the kubernetes-project wiki!
 2. apply : 'flux bootstrap github --owner=Dori-Tos --repository=kubernetes-project --branch=dev-main --path=kubernetes'
 3. Set PAT when requested (from Dori-Tos : owner of the repo)
 4. check for running pods in the fluxcd namespace : 'kubectl get pods -n flux-system'
+5. Apply the kubernetes directory with 'kubectl apply -k ./kubernetes
+     * It will apply the automation-image folder which manage the flux workflow (policy, repository, image update)
+     * It will deploy the manifest with the main app (it also clears server side cache (varnish))
+
+Result => Each time a new image tag is available on docker.io/arthurvb/movie-rating, fluxCD update the manifest file on github too with the new image tag and apply the manifest. This assures 0 downtime, 100% updated app, github repo updated with running version and enables us to 'git revert' to go back to previous image version.
 
 ## Add MongoDB
 1. Apply the MongoDB community operator : kubectl apply -f https://raw.githubusercontent.com/mongodb/mongodb-kubernetes-operator/master/config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
