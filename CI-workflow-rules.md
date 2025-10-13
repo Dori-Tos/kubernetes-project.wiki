@@ -1,6 +1,19 @@
 # Github Actions
+- Commit on "production" for deployment
+- Authorize merge from "test" branch only
+- Repo Admins must review PR before push
 
 # Docker Hub repository
+- Docker Hub repo is 'docker.io/arthurvb/prod-movie-rating'
+- Images are ranked following versions (not SHA)
 
 # FluxCD automations
+- Docker hub repo is defined in ./kubernetes/image-automation/image-repository.yaml
+- Policy is defined in /kubernetes/image-automation/image-policy.yaml
+- Automation mechanism is defined in /kubernetes/image-automation/image-update-automation.yaml
+
+### Automation mechanism
+- updates manifest file with the latest tag image available
+- pushes change in manifest to github 'production' branch
+- applies files in ./kubernetes
 
