@@ -2,6 +2,7 @@
 - Commit on "test" and then merge with "production" via Pull Request for deployment
 - Authorized merge from "test" branch only
 - Repo Admins must review PR before push
+- Backmerge to 'dev-main' and 'test' is automated
 
 # Docker Hub repository
 - Docker Hub repo is 'docker.io/arthurvb/prod-movie-rating'
