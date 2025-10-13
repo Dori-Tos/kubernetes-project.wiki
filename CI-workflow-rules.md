@@ -1,6 +1,6 @@
 # Github Actions
-- Commit on "production" for deployment
-- Authorize merge from "test" branch only
+- Commit on "test" and then merge with "production" via Pull Request for deployment
+- Authorized merge from "test" branch only
 - Repo Admins must review PR before push
 
 # Docker Hub repository
