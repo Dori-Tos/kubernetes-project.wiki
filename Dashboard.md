@@ -11,6 +11,8 @@
 <br /> Needs to be run each time cluster is relaunched
 
 ## Web UI
+- run 'kubectl create token dashboard -n default'
+<br /> This will create a new token to connect to the dashboard each time the cluser is relaunched
 - www.[serverIP]:8443
 
 # Kubernetes Dashboard Metrics Setup Guide
