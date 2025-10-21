@@ -7,7 +7,7 @@
 
 ## Network Setup
 - Proxy setting : 'kubectl -n default port-forward svc/kubernetes-dashboard-kong-proxy 8443:443'
-[\n] Needs to be run each time cluster is relaunched
+<br /> Needs to be run each time cluster is relaunched
 
 ## Web UI
 - www.[serverIP]:8443
