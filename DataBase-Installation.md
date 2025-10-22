@@ -11,6 +11,7 @@ kubectl apply -f .\mongodb-kubernetes-operator\config/crd/bases/mongodbcommunity
 ```bash
 kubectl apply -n <YOUR-NAMESPACE> -k .\mongodb-kubernetes-operator\config/rbac/
 ```
+Change the <YOUR-NAMESPACE> to the one you want to use
 4. Replace the password <your-password-here> to fit yours, it is located in the file config/samples/mongodb.com_v1_mongodbcommunity_cr.yaml
 5. You can then create the manager:
 ```bash
@@ -24,4 +25,5 @@ kubectl apply -n <YOUR-NAMESPACE> -f .\kubernetes\mongodb\mongodb-kubernetes-ope
 ```bash
 kubectl apply -f .\kubernetes\mongodb\mongodb-auth-setup.yaml
 ```
+The namespace is hardcoded inside so you'll need to modify these files
 8. The app will automatically connect to the db and display its content
