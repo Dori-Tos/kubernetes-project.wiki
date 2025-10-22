@@ -11,7 +11,7 @@ kubectl apply -f .\mongodb-kubernetes-operator\config/crd/bases/mongodbcommunity
 ```bash
 kubectl apply -n <YOUR-NAMESPACE> -k .\mongodb-kubernetes-operator\config/rbac/
 ```
-Change the <YOUR-NAMESPACE> to the one you want to use
+Change the <YOUR-NAMESPACE> to the one you want to use. </br>
 4. Replace the password <your-password-here> to fit yours, it is located in the file config/samples/mongodb.com_v1_mongodbcommunity_cr.yaml
 5. You can then create the manager:
 ```bash
