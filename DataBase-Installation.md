@@ -25,5 +25,5 @@ kubectl apply -n <YOUR-NAMESPACE> -f .\kubernetes\mongodb\mongodb-kubernetes-ope
 ```bash
 kubectl apply -f .\kubernetes\mongodb\mongodb-auth-setup.yaml
 ```
-The namespace is hardcoded inside so you'll need to modify these files
+The namespace is hardcoded inside so you'll need to modify these files. 
 8. The app will automatically connect to the db and display its content
