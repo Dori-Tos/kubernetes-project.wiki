@@ -36,18 +36,7 @@ Welcome to the kubernetes-project wiki!
 
 Result => Each time a new image tag is available on docker.io/arthurvb/movie-rating, fluxCD update the manifest file on github too with the new image tag and apply the manifest. This assures 0 downtime, 100% updated app, github repo updated with running version and enables us to 'git revert' to go back to previous image version.
 
-## MongoDB
-We used a <br/>
-a
-1. Clone the git repo of the MongoDB Operator in the mongodb directory: 
-```bash
-git clone https://github.com/mongodb/mongodb-kubernetes-operator.git
-```
-2. Apply the right yaml: kubectl apply -f .\mongodb-kubernetes-operator\config/crd/bases/mongodbcommunity.mongodb.com_mongodbcommunity.yaml
-3. Follow the steps in the doc (quite long): https://github.com/mongodb/mongodb-kubernetes-operator/tree/master
-
-## Test MongoDB
-1. Direct connection to a pod: 
-- Port Forwarding (first shell interface): kubectl port-forward -n test svc/mongodb-service 27017:27017
-- Direct connection (second shell interface):  mongosh mongodb://localhost:27017
-2. Use the app at the http: movierating.local
+## MongoDB Operator
+We used an open-source operator for MongoDB that allows the use of replicas sets on a database.<br/>
+It is quite heavy in setup & settings but it works fine with our goals, sadly it does not allow an easy sharding setup, this is done through another operator that is under license.<br/>
+To setup see our guide: or their own doc:
