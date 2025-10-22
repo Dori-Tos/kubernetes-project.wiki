@@ -36,7 +36,9 @@ Welcome to the kubernetes-project wiki!
 
 Result => Each time a new image tag is available on docker.io/arthurvb/movie-rating, fluxCD update the manifest file on github too with the new image tag and apply the manifest. This assures 0 downtime, 100% updated app, github repo updated with running version and enables us to 'git revert' to go back to previous image version.
 
-## Add MongoDB
+## MongoDB
+We used a <br/>
+a
 1. Clone the git repo of the MongoDB Operator in the mongodb directory: 
 ```bash
 git clone https://github.com/mongodb/mongodb-kubernetes-operator.git
