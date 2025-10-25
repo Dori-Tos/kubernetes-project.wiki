@@ -26,4 +26,9 @@ kubectl apply -n <YOUR-NAMESPACE> -f .\kubernetes\mongodb\mongodb-kubernetes-ope
 kubectl apply -f .\kubernetes\mongodb\mongodb-auth-setup.yaml
 ```
 The namespace is hardcoded inside so you'll need to modify these files.  <br/> <br/>
-8. The app will automatically connect to the db and display its content
+8. The app will automatically connect to the db and display its content 
+
+9. Apply this patch to update the requirements of the production db:
+```bash
+kubectl patch statefulset production-mongodb -n production --type='strategic' --patch='{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"mongod\",\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}}},{\"name\":\"mongodb-agent\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}}]}}}}'
+```
