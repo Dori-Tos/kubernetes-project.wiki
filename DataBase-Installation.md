@@ -27,13 +27,11 @@ kubectl apply -f .\kubernetes\mongodb\mongodb-auth-setup.yaml
 ```
 The namespace is hardcoded inside so you'll need to modify these files.  <br/> <br/>
 8. The app will automatically connect to the db and display its content 
-
 9. Apply this patch to update the requirements of the production db:
 ```bash
 kubectl patch statefulset production-mongodb -n production --type='strategic' --patch='{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"mongod\",\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}}},{\"name\":\"mongodb-agent\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}}]}}}}'
 ```
-
-10. Import data into the db: <br/> 
+10. Import data into the db: <br/> <br/>
 Port-Forward to the db first:
 ```bash
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "kubectl port-forward -n production svc/production-mongodb-svc 27017:27017"
