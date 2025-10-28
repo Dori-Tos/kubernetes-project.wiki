@@ -12,7 +12,7 @@ kubectl apply -f .\mongodb-kubernetes-operator\config/crd/bases/mongodbcommunity
 kubectl apply -n <YOUR-NAMESPACE> -k .\mongodb-kubernetes-operator\config/rbac/
 ```
 Change the <YOUR-NAMESPACE> to the one you want to use. <br/> <br/>
-4. Replace the password <your-password-here> to fit yours, it is located in the file config/samples/mongodb.com_v1_mongodbcommunity_cr.yaml
+4. Replace the password <your-password-here> to fit yours, it is located in the file config/samples/mongodb.com_v1_mongodbcommunity_cr.yaml <br/> <br/>
 5. You can then create the manager:
 ```bash
 kubectl create -n <YOUR-NAMESPACE> -f .\mongodb-kubernetes-operator\config/manager/manager.yaml
@@ -24,9 +24,9 @@ kubectl apply -n <YOUR-NAMESPACE> -f .\kubernetes\mongodb\mongodb-kubernetes-ope
 7. In our case we used a second set of credentials:
 ```bash
 kubectl apply -f .\kubernetes\mongodb\mongodb-auth-setup.yaml
-```
+```<br/> <br/>
 The namespace is hardcoded inside so you'll need to modify these files.  <br/> <br/>
-8. The app will automatically connect to the db and display its content 
+8. The app will automatically connect to the db and display its content <br/> <br/>
 9. Apply this patch to update the requirements of the production db:
 ```bash
 kubectl patch statefulset production-mongodb -n production --type='strategic' --patch='{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"mongod\",\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}}},{\"name\":\"mongodb-agent\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}}]}}}}'
