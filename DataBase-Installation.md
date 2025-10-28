@@ -32,3 +32,10 @@ The namespace is hardcoded inside so you'll need to modify these files.  <br/> <
 ```bash
 kubectl patch statefulset production-mongodb -n production --type='strategic' --patch='{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"mongod\",\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}}},{\"name\":\"mongodb-agent\",\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}}]}}}}'
 ```
+
+10. Import data into the db:
+```bash
+mongoimport --uri="mongodb://app-user:<db-password>@localhost:27017/app-production?authSource=admin" --collection="actors" --file="actors.json"
+mongoimport --uri="mongodb://app-user:<db-password>@localhost:27017/app-production?authSource=admin" --collection="movies" --file="movies.json" 
+mongoimport --uri="mongodb://app-user:<db-password>@localhost:27017/app-production?authSource=admin" --collection="reviews" --file="reviews.json"
+```
