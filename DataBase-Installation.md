@@ -63,6 +63,10 @@ Update the production database resource requirements:
 ```bash
 kubectl patch statefulset production-mongodb -n production --type='strategic' --patch='{"spec":{"template":{"spec":{"containers":[{"name":"mongod","resources":{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}},{"name":"mongodb-agent","resources":{"limits":{"cpu":"100m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}}}]}}}}'
 ```
+Or you can apply the premade patch:
+```bash
+kubectl apply -f kubernetes\mongodb-production-patch\mongodb-resource-patch.yaml
+```
 
 ### 10. Import Data into the Database
 
