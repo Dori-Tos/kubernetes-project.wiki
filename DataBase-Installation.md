@@ -22,12 +22,25 @@ Replace `<YOUR-NAMESPACE>` with your desired namespace.
 ### 4. Configure Authentication
 Update the password in the file `config/samples/mongodb.com_v1_mongodbcommunity_cr.yaml`:
 - Locate `<your-password-here>` and replace it with your desired password
+Additionally you will need to modify the watched namespaces in the file `mongodb-kubernetes-operator/config/manager/manager.yaml`:
+- Locate
+```bash 
+- name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+```
+And replace it with 
+```bash
+- name: WATCH_NAMESPACE
+          value: ""
+```
 
 ### 5. Create the Operator Manager
 Deploy the MongoDB operator manager:
 ```bash
 kubectl create -n <YOUR-NAMESPACE> -f .\mongodb-kubernetes-operator\config/manager/manager.yaml
-```
+``` 
 
 ### 6. Deploy the MongoDB Community Resource
 Apply the MongoDB Community resource to create the replica sets:
