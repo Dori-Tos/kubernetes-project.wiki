@@ -9,9 +9,9 @@
 - Images are ranked following versions (not SHA)
 
 # FluxCD automations
-- Docker hub repo is defined in ./kubernetes/image-automation/image-repository.yaml
-- Policy is defined in /kubernetes/image-automation/image-policy.yaml
-- Automation mechanism is defined in /kubernetes/image-automation/image-update-automation.yaml
+- Docker hub repo is defined in ./kubernetes/image-automation-production/image-repository.yaml
+- Policy is defined in /kubernetes/image-automation-production/image-policy.yaml
+- Automation mechanism is defined in /kubernetes/image-automation-production/image-update-automation.yaml
 
 ### Automation mechanism
 - updates manifest file with the latest tag image available
