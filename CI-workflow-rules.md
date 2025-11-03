@@ -1,6 +1,7 @@
 # Github Actions
-- if changes in python libraries, update requirements.txt : 'pip freeze > requirements.txt'
-- create a branch for each features developped --> naming rule : "dev-[feature]"
+### Basic rules
+- If changes in python libraries, update requirements.txt : 'pip freeze > requirements.txt'
+- Create a branch for each features developped --> naming rule : "dev-[feature]"
     
 ### Development steps :
 - Commit to 'dev-main' branch when feature is ready
@@ -15,6 +16,7 @@
 - Docker hub repo is defined in ./kubernetes/image-automation/image-repository.yaml
 - Policy is defined in /kubernetes/image-automation/image-policy.yaml
 - Automation mechanism is defined in /kubernetes/image-automation/image-update-automation.yaml
+
 ### Automation:
 - updates manifest file with the latest tag image available
 - pushes change in manifest to github 'test' branch
