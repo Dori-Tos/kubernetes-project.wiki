@@ -2,18 +2,37 @@
 
 ## Installation
 - Install HELM (package manager for K8) 'choco install kubernetes-helm' for windows
-- run 'helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/'
-- run 'helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard --namespace default'
-- run 'kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml' 
+- run 
+```bash
+helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/'
+```
+
+- run 
+```bash
+helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard --namespace default'
+```
+
+- run 
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml' 
+```
 
 ## Network Setup
-- Proxy setting : 'kubectl -n default port-forward svc/kubernetes-dashboard-kong-proxy 8443:443'
-<br /> Needs to be run each time cluster is relaunched
+- Proxy setting 
+```bash
+kubectl -n default port-forward svc/kubernetes-dashboard-kong-proxy 8443:443
+```
+Needs to be run each time cluster is relaunched
 
 ## Web UI
-- run 'kubectl create token dashboard -n default'
-<br /> This will create a new token to connect to the dashboard each time the cluser is relaunched
-- www.[serverIP]:8443
+- This will create a new token to connect to the dashboard. Needs to be done each time the cluster is relaunched
+```bash
+kubectl create token dashboard -n default
+```
+- Connect to the dashboard on this URL
+```bash
+https://[serverIP]:8443
+```
 
 # Kubernetes Dashboard Metrics Setup Guide
 
