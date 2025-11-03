@@ -46,4 +46,4 @@ kubectl apply -k ./kubernetes
 ## MongoDB Operator
 We used an open-source operator for MongoDB that allows the use of replicas sets on a database.<br/>
 It is quite heavy in setup & settings but it works fine with our goals, sadly it does not allow an easy sharding setup, this is done through another operator that is under license.<br/>
-To setup, see our guide: https://github.com/Dori-Tos/kubernetes-project/wiki/DataBase-Installation or their own documentation: https://github.com/mongodb/mongodb-kubernetes-operator/tree/master
+To setup, see our guide: [database installation](https://github.com/Dori-Tos/kubernetes-project/wiki/DataBase-Installation) or their own documentation: https://github.com/mongodb/mongodb-kubernetes-operator/tree/master
